@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EMSmart 2.0 E2E — Execution Plan</title>
+  <meta name="description" content="Working backlog for the EMSmart 2.0 Playwright framework. Comment with GitHub below." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f5f2;
+      --bg-elevated: #fbfcf9;
+      --ink: #1c2420;
+      --muted: #5a675f;
+      --line: #d5ddd6;
+      --accent: #0f6b5c;
+      --accent-soft: #e4f2ee;
+      --warn: #8a5a12;
+      --radius: 10px;
+      --measure: 42rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #e7efe9 0%, transparent 55%),
+        radial-gradient(900px 400px at 100% 0%, #e8ece4 0%, transparent 50%),
+        var(--bg);
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    a { color: var(--accent); text-underline-offset: 0.15em; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    .wrap {
+      width: min(100% - 2rem, 52rem);
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem;
+    }
+
+    header.hero {
+      padding: 0.5rem 0 1.75rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 650;
+      font-size: clamp(1.9rem, 4vw, 2.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.75rem;
+      max-width: 18ch;
+    }
+
+    .lede {
+      color: var(--muted);
+      max-width: var(--measure);
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    nav.toc {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      margin: 0 0 2.25rem;
+    }
+
+    nav.toc h2 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin: 0 0 0.65rem;
+      font-weight: 600;
+      font-family: "Source Sans 3", sans-serif;
+    }
+
+    nav.toc ol {
+      margin: 0;
+      padding-left: 1.2rem;
+      columns: 1;
+    }
+
+    @media (min-width: 640px) {
+      nav.toc ol { columns: 2; column-gap: 1.5rem; }
+    }
+
+    nav.toc li { break-inside: avoid; margin: 0.2rem 0; }
+    nav.toc a { text-decoration: none; color: var(--ink); }
+    nav.toc a:hover { color: var(--accent); }
+
+    section.block {
+      margin: 0 0 2.4rem;
+      padding-top: 0.25rem;
+    }
+
+    section.block > h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 650;
+      font-size: 1.45rem;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.85rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .callout {
+      background: #fff8e8;
+      border: 1px solid #ebd7a8;
+      border-left: 4px solid var(--warn);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      color: #4a3a1c;
+      margin: 0 0 1.5rem;
+    }
+
+    .callout strong { color: var(--warn); }
+
+    ul.tasks, ul.notes {
+      margin: 0.4rem 0 0.8rem;
+      padding-left: 1.15rem;
+    }
+
+    ul.tasks > li {
+      margin: 0.55rem 0;
+    }
+
+    ul.notes {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    ul.notes li { margin: 0.25rem 0; }
+
+    .task-title {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin: 0.75rem 0 1rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef2ec;
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    ol.order {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+    }
+
+    ol.order li { margin: 0.35rem 0; }
+
+    footer.meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      border-top: 1px solid var(--line);
+      padding-top: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .comments {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--line);
+    }
+
+    .comments h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.55rem;
+      margin: 0 0 0.4rem;
+    }
+
+    .comments .hint {
+      color: var(--muted);
+      margin: 0 0 1.25rem;
+      max-width: var(--measure);
+    }
+
+    .giscus-fallback {
+      background: var(--bg-elevated);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .giscus-fallback code {
+      font-size: 0.88em;
+      background: #e8ede8;
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="eyebrow">EMSmart 2.0 · QA / Automation</span>
+      <h1>E2E execution plan</h1>
+      <p class="lede">
+        Working backlog to cut Jira tickets from. Separate from the architecture audit —
+        this is the list we’ll actually execute. Comment at the bottom (GitHub login).
+      </p>
+    </header>
+
+    <div class="callout">
+      <strong>Monday reminder:</strong> set up an Automation Framework weekly meeting
+      (calendar invite, agenda, attendees: QA + FE + stage/prod owners).
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#ci">CI / stage daily runs</a></li>
+        <li><a href="#testrail">TestRail + hotkeys</a></li>
+        <li><a href="#frontend">Frontend + QA test IDs</a></li>
+        <li><a href="#prod">Prod failures</a></li>
+        <li><a href="#refactor">Extensive refactor</a></li>
+        <li><a href="#delete-api">Delete API (Frank)</a></li>
+        <li><a href="#env">Scripts / env cleanup</a></li>
+        <li><a href="#docker">Playwright Docker</a></li>
+        <li><a href="#factory">Test data factory</a></li>
+        <li><a href="#standards">Ubiminds standards</a></li>
+        <li><a href="#audit">Audit cross-check</a></li>
+        <li><a href="#order">Ticket-cutting order</a></li>
+        <li><a href="#comments">Comments</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section class="block" id="ci">
+        <h2>1. CI / stage daily runs</h2>
+        <ul class="tasks">
+          <li>
+            <span class="task-title">GitHub Action: run tests against stage daily</span>
+            <ul class="notes">
+              <li>Use MoneyLion’s scheduled workflow as the pattern (cron + secrets; no PHI artifacts).</li>
+              <li>Align with audit / <code>docs/CI.md</code>: daily or nightly stage regression (<code>@regression|@security</code>).</li>
+              <li>Decide runner / VPN access for stage before enabling writes.</li>
+              <li>Ticket ideas: <em>Add daily stage regression workflow</em>; <em>Document secrets + runner requirements</em>.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block" id="testrail">
+        <h2>2. TestRail + hotkeys</h2>
+        <ul class="tasks">
+          <li>
+            <span class="task-title">Update all TestRail tests</span>
+            <ul class="notes">
+              <li>Clean stale / duplicate cases; keep <code>@C&lt;id&gt;</code> tags unique and matched.</li>
+            </ul>
+          </li>
+          <li>
+            <span class="task-title">Get all hotkey tests ready</span>
+            <ul class="notes">
+              <li>Encounter shortcuts: Add Charge, Add Credit, Add Note, Edit Reporting Division, Cancel.</li>
+              <li>One <code>@regression</code> spec; key map in one constant under <code>src/</code>.</li>
+              <li>Confirm shortcuts against the running app before locking cases.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block" id="frontend">
+        <h2>3. Frontend repo + QA test IDs</h2>
+        <ul class="tasks">
+          <li><span class="task-title">Find the Frontend repo used by EMSmart 2.0</span></li>
+          <li>
+            <span class="task-title">Find / track the PR that adds QA test ids (<code>data-qa</code>)</span>
+            <ul class="notes">
+              <li>Prefer <code>getByRole</code> / <code>getByLabel</code> / <code>getByTestId</code>; stop new <code>data-sentry</code> / CSS-class deps.</li>
+              <li>Follow up gaps in <code>docs/tickets/stable-test-ids.md</code>.</li>
+            </ul>
+          </li>
+          <li>
+            <span class="task-title">Attach Playwright locator standards when filing FE tickets</span>
+            <ul class="notes">
+              <li><a href="https://playwright.dev/docs/locators" rel="noopener">playwright.dev/docs/locators</a></li>
+              <li><a href="https://playwright.dev/docs/best-practices" rel="noopener">playwright.dev/docs/best-practices</a></li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block" id="prod">
+        <h2>4. Prod failures — root cause</h2>
+        <ul class="tasks">
+          <li>
+            <span class="task-title">Diagnose why tests fail on prod</span>
+            <ul class="notes">
+              <li>Likely needs refactor (env guards, <code>@prod-safe</code>, LNA/VPN, queue flags, write leakage).</li>
+              <li>Capture failing specs, env diffs vs stage, config vs locator vs data.</li>
+              <li>Output: short RCA + tickets for fix vs defer-to-refactor.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block" id="refactor">
+        <h2>5. Extensive Playwright refactor</h2>
+        <ul class="tasks">
+          <li>
+            <span class="task-title">Plan a MoneyLion-shaped refactor</span>
+            <ul class="notes">
+              <li>Factories, config, CI parity, dockerized runners.</li>
+              <li><strong>Mac mini / desktop Playwright code on Second Brain</strong> — paths, how desktop maps to CI, no tribal knowledge.</li>
+              <li>Bundle with env cleanup, Docker, and test data factory below.</li>
+              <li>Epic idea: <em>Playwright framework refactor — MoneyLion parity</em>.</li>
+            </ul>
+          </li>
+        </ul>
+        <table>
+          <thead>
+            <tr><th>Workstream</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PageFactory + composition</td><td>Assertions only in specs</td></tr>
+            <tr><td>Domain API clients</td><td>Split fat <code>api-client.ts</code></td></tr>
+            <tr><td>Domain test folders</td><td>Recursive governance scanners</td></tr>
+            <tr><td>Env / config cleanup</td><td>§7</td></tr>
+            <tr><td>Dockerized Playwright</td><td>§8</td></tr>
+            <tr><td>Test data factory</td><td>§9</td></tr>
+            <tr><td>Ubiminds packages</td><td>§10</td></tr>
+            <tr><td>Mac mini + Second Brain</td><td>Desktop runner parity written down</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="block" id="delete-api">
+        <h2>6. Jira — API delete for test data (Frank)</h2>
+        <ul class="tasks">
+          <li>
+            <span class="task-title">Ticket for Frank: API to delete generated test data</span>
+            <ul class="notes">
+              <li>Delete or Test-Client-only purge for synthetic patients / encounters.</li>
+              <li>Today: patient <code>DELETE</code> → 405; weekly DBA wipe is the safety net.</li>
+              <li>Needed before PR-gated write runs scale up.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block" id="env">
+        <h2>7. Scripts / env cleanup</h2>
+        <ul class="tasks">
+          <li>
+            <span class="task-title">Clean up scripts — env in code + <code>playwright.config</code></span>
+            <ul class="notes">
+              <li>Projects, baseURL, credentials via config/env mapping — not ad-hoc shell.</li>
+              <li>One way to pick env locally and in CI.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block" id="docker">
+        <h2>8. Playwright Docker</h2>
+        <ul class="tasks">
+          <li>
+            <span class="task-title">Official Playwright Docker image for CI ↔ desktop parity</span>
+            <ul class="notes">
+              <li>Same image/version for CI and Mac mini.</li>
+              <li>Pin tags; document Second Brain / desktop invocation.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block" id="factory">
+        <h2>9. Test data factory</h2>
+        <ul class="tasks">
+          <li>
+            <span class="task-title">Start a test data factory</span>
+            <ul class="notes">
+              <li>Builders for patients, encounters, financial entities.</li>
+              <li>Deterministic seeds; cleanup once delete API exists.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block" id="standards">
+        <h2>10. Ubiminds skills + packages</h2>
+        <ul class="tasks">
+          <li>
+            <span class="task-title">Import Ubiminds patterns / npm packages</span>
+            <ul class="notes">
+              <li>Introduce gradually: lint, helpers, structure.</li>
+              <li>Use that pass to draft Jira tickets for your teammate.</li>
+              <li>Enforceable standards, not wiki-only rules.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block" id="audit">
+        <h2>Audit cross-check</h2>
+        <p style="color: var(--muted); margin-top: 0;">Don’t lose these when cutting tickets:</p>
+        <ul class="notes">
+          <li>Fix <code>main</code> lint + <code>prod-guards</code> / LNA agreement (P0)</li>
+          <li>Add <code>check.yml</code> + branch protection (P0)</li>
+          <li><code>smoke.yml</code> post-deploy (after runners decided)</li>
+          <li>Flaky policy: <code>test.fixme()</code> + ticket + review date vs <code>quarantined()</code></li>
+          <li>Coding standards ESLint (pairs with §10)</li>
+          <li>State providers / multi-state Test Client coverage</li>
+          <li>Billing rules living Confluence doc (agreed direction)</li>
+        </ul>
+      </section>
+
+      <section class="block" id="order">
+        <h2>Suggested ticket-cutting order</h2>
+        <ol class="order">
+          <li>Weekly meeting (calendar)</li>
+          <li>Frank / delete API (§6) — long lead time</li>
+          <li>FE repo + QA test-id PR + Playwright locator links (§3)</li>
+          <li>Stage daily GH Action — MoneyLion pattern (§1)</li>
+          <li>Prod RCA (§4)</li>
+          <li>Refactor epic + Second Brain Mac mini notes (§5, 7, 8, 9)</li>
+          <li>TestRail + hotkeys (§2)</li>
+          <li>Ubiminds packages → teammate tickets (§10)</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="meta">
+      Source backlog: Desktop <code>EMSmart2-E2E-Execution-Todo.md</code>.
+      Architecture audit remains the reference doc.
+      Edit this page via PR on the GitHub repo.
+    </footer>
+
+    <section class="comments" id="comments">
+      <h2>Comments</h2>
+      <p class="hint">
+        Sign in with GitHub to leave feedback. Your GitHub name shows on the comment;
+        keep notes short and actionable. Prefer linking Jira keys when you have them.
+      </p>
+
+      <!--
+        After you create the repo and enable Discussions:
+        1. Open https://giscus.app and point it at this repo
+        2. Choose a Discussions category (e.g. "Announcements" or "General")
+        3. Replace the script below with the snippet giscus gives you
+      -->
+      <script src="https://giscus.app/client.js"
+        data-repo="REPLACE_OWNER/REPLACE_REPO"
+        data-repo-id="REPLACE_REPO_ID"
+        data-category="General"
+        data-category-id="REPLACE_CATEGORY_ID"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="light"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+      </script>
+
+      <noscript>
+        <div class="giscus-fallback">
+          Enable JavaScript to load comments, or open Discussions on the GitHub repo.
+        </div>
+      </noscript>
+
+      <p class="giscus-fallback" style="margin-top: 1rem;">
+        Comments won’t load until <code>data-repo</code> / IDs above are filled from
+        <a href="https://giscus.app" rel="noopener">giscus.app</a> (see README).
+      </p>
+    </section>
+  </div>
+</body>
+</html>
